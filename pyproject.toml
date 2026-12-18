@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "africa-ectn-checker"
+version = "0.1.0"
+description = "Indicative ECTN/BESC/FERI/ACD cargo-tracking-note requirement checker by African destination country."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Adarsh Tiwari", email = "adarsh@bricsocean.com" }]
+keywords = ["logistics", "ectn", "besc", "feri", "cargo-tracking-note", "africa", "freight"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Office/Business",
+]
+
+[project.scripts]
+ectn-check = "africa_ectn_checker.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+africa_ectn_checker = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
